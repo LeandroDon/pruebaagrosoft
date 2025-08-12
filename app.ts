@@ -1,5 +1,6 @@
 import express from 'express';
 import { plotRouter } from './src/plot/plot.routes';
+import { machineryRoutes } from './src/machinery/machinery.routes';
 import { employeeRouter } from './Employee/Employee.routes.js';
 
 const app = express();
@@ -7,6 +8,7 @@ const app = express();
 app.use(express.json())
 
 app.use('/api/plots', plotRouter);
+app.use('/api/machinery', machineryRoutes);
 app.use('/api/employees', employeeRouter);
 
 app.listen(3000, () => {
