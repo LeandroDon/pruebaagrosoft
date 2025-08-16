@@ -1,7 +1,7 @@
 
 CREATE TABLE IF NOT EXISTS employees (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
+    id UUID PRIMARY KEY,
+    fullNname VARCHAR(255) NOT NULL,
     position VARCHAR(100) NOT NULL,
     department VARCHAR(100),
     salary NUMERIC(10, 2) NOT NULL DEFAULT 0.00,

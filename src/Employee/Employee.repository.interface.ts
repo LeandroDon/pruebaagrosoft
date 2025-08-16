@@ -1,4 +1,4 @@
-import Employee from "./Employee.controller.js";
+import { Employee } from "./Employee.entity.js";
 
 export interface EmployeeRepository {
     findAll(): Promise<Employee[] | undefined>;

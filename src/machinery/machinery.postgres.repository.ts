@@ -1,7 +1,14 @@
+import 'dotenv/config';
 import { Pool } from 'pg';
 import { Machinery, MachineryRepository, MachineryStatus } from './machinery.repository';
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+export const pool = new Pool({
+    user: 'postgres',
+    host: 'localhost',
+    database: 'agrosoft',
+    password: 'postgres',
+    port: 5432,
+});
 
 export class MachineryPostgresRepository implements MachineryRepository {
   async findAll(): Promise<Machinery[]> {
@@ -35,7 +42,7 @@ export class MachineryPostgresRepository implements MachineryRepository {
 
   async delete(id: number) {
     const r = await pool.query('DELETE FROM machinery WHERE id=$1', [id]);
-    return r.rowCount > 0;
+    return (r.rowCount ?? 0) > 0;
   }
 
   async report() {

@@ -5,7 +5,7 @@ import { Client } from "pg";
 const client = new Client({
     user: 'postgres',
     host: 'localhost',
-    database: 'employees',
+    database: 'agrosoft',
     password: 'postgres',
     port: 5432,
 });
@@ -36,8 +36,8 @@ export class EmployeePostgresRepository implements EmployeeRepository {
         try {
             const res = await client.query(
                 `INSERT INTO employees 
-                (full_name, role, seniority, available_hours, overtime_hours, performance_score, assigned_tasks) 
-                VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *`,
+                (fullName, role, seniority, availableHours, overtimeHours, performanceScore, assignedTasks, id) 
+                VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *`,
                 [
                     employee.fullName,
                     employee.role,
@@ -45,7 +45,8 @@ export class EmployeePostgresRepository implements EmployeeRepository {
                     employee.availableHours,
                     employee.overtimeHours,
                     employee.performanceScore,
-                    employee.assignedTasks
+                    employee.assignedTasks,
+                    employee.id
                 ]
             );
             return res.rows[0];

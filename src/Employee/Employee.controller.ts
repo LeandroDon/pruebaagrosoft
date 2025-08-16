@@ -1,6 +1,3 @@
-
-
-
 import { Request, Response } from 'express';
 import { Employee } from './Employee.entity.js';
 import { EmployeePostgresRepository } from './Employee.postgres.repository.js';
@@ -73,16 +70,15 @@ export class EmployeeController {
     // Deactivate employee
     async deactivateEmployee(req: Request, res: Response) {
         const employeeId = req.params.id;
-        const deactivated = await employeeRepository.deactivate(employeeId);
-        if (!deactivated) {
+        try {
+            await employeeRepository.deactivate(employeeId);
+            res.json({ message: 'Employee deactivated successfully' });
+        } catch (error) {
             res.status(404).json({
                 errorMessage: 'Employee not found',
                 errorCode: 'EMPLOYEE_NOT_FOUND'
             });
-            return;
         }
-
-        res.json({ message: 'Employee deactivated successfully' });
     }
 
     // Reassign task

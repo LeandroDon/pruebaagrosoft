@@ -4,6 +4,8 @@ import crypto from 'node:crypto'
 
 export class Employee {
 
+    public id: string;
+
     constructor(
         public fullName: string,             // Employee's full name
         public role: string,                 // Job role or position
@@ -12,7 +14,10 @@ export class Employee {
         public overtimeHours: number,        // Accumulated overtime hours
         public performanceScore: number,     // Productivity or performance metric
         public assignedTasks: string[]       // List of assigned tasks
-    ) {}
+    ) {
+        this.id = crypto.randomUUID(); // Genera un UUID único al instanciar
+    }
+
 
     // Add a new task to the employee
     addTask(task: string) {
